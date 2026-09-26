@@ -4,22 +4,23 @@ import { fetchConversation, processConversation } from './api'
 import { getChatIdFromUrl, isSharePage } from './page'
 import { watchTemporaryChatId } from './temporaryChat'
 import { Menu } from './ui/Menu'
+import {
+    AUTOMATIONS_SELECTOR,
+    FLOATING_HOST_ID,
+    PROFILE_BUTTON_SELECTOR,
+    RAIL_MENU_BUTTON_SELECTOR,
+    SIDEBAR_SCROLL_SELECTOR,
+    getNavMenuMounts,
+    syncSidebarFooterSpace,
+} from './utils/navMount'
+import type { NavMenuMount } from './utils/navMount'
 import { onloadSafe } from './utils/utils'
 
 import './i18n'
 import './styles/missing-tailwind.css'
 
-const PROFILE_BUTTON_SELECTOR = '[data-testid="accounts-profile-button"]'
-const SIDEBAR_SCROLL_SELECTOR = '[data-app-action-sidebar-scroll]'
-const AUTOMATIONS_SELECTOR = '[data-sidebar-destination="builtin:automations"]'
-// The redesigned navigation rail keeps the help and profile menus in its footer.
+/** The rendered conversation block that carries its message ids. */
 const MESSAGE_UNIT_SELECTOR = '[data-chatgpt-conversation-selection-target] [data-chatgpt-search-message-ids]'
-const RAIL_MENU_BUTTON_SELECTOR = '[data-app-navigation-rail] button[aria-haspopup="menu"]'
-
-interface NavMenuMount {
-    target: Element
-    insert: (container: Element) => void
-}
 
 main()
 
@@ -60,6 +61,13 @@ function main() {
             })
 
             mounts.forEach(injectNavMenu)
+
+            const floatingHost = document.getElementById(FLOATING_HOST_ID)
+            if (floatingHost && floatingHost.children.length === 0) floatingHost.remove()
+
+            // The footer row changes ChatGPT's footer height, and the reservation
+            // keeping the conversation list clear of it has to follow.
+            syncSidebarFooterSpace()
         }
 
         // Sentinel handles new sidebar nodes immediately. Polling remains as a
@@ -189,45 +197,4 @@ function getMenuContainer() {
     container.style.zIndex = '99'
     render(<Menu container={container} />, container)
     return container
-}
-
-function getNavMenuInsertionTarget(target: Element) {
-    const wrapper = target.parentElement
-    if (!wrapper || wrapper.children.length !== 1) return target
-
-    return wrapper
-}
-
-function getNavMenuMounts(): NavMenuMount[] {
-    const profileButtons = Array.from(document.querySelectorAll(PROFILE_BUTTON_SELECTOR))
-    if (profileButtons.length > 0) {
-        return profileButtons.map(target => ({
-            target,
-            insert: container => getNavMenuInsertionTarget(target).before(container),
-        }))
-    }
-
-    const profileFooters = Array.from(document.querySelectorAll(SIDEBAR_SCROLL_SELECTOR))
-        .map(scrollRoot => scrollRoot.nextElementSibling)
-        .filter((footer): footer is Element => !!footer?.querySelector('button[aria-haspopup="menu"]'))
-    if (profileFooters.length > 0) {
-        return profileFooters.map(target => ({
-            target,
-            insert: container => target.prepend(container),
-        }))
-    }
-
-    // Place the menu above the first footer menu, which is the help menu.
-    const railMenuButton = document.querySelector(RAIL_MENU_BUTTON_SELECTOR)
-    if (railMenuButton) {
-        return [{
-            target: railMenuButton,
-            insert: container => getNavMenuInsertionTarget(railMenuButton).before(container),
-        }]
-    }
-
-    return Array.from(document.querySelectorAll(AUTOMATIONS_SELECTOR)).map(target => ({
-        target,
-        insert: container => getNavMenuInsertionTarget(target).before(container),
-    }))
 }

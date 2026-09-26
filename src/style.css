@@ -99,6 +99,62 @@ html {
     display: none;
 }
 
+/* --- Mount-specific layout -----------------------------------------------
+   `data-ce-mount` records which strategy placed the menu (see utils/navMount).
+   The container has to match its neighbours rather than sit wherever a bare div
+   lands: the rail is a narrow column of centred icons, and the sidebar footer
+   stacks full-width rows. */
+
+/* Expanded sidebar: a row of ChatGPT's own bottom-anchored footer group, above
+   the account row. */
+[data-ce-mount="sidebar-footer"] {
+    display: block;
+    width: 100%;
+}
+
+/* Expanded sidebar, no identifiable footer group: the panel's own last row. The
+   band at the bottom of the sidebar belongs to ChatGPT's footer, so keep this
+   row above it instead of inside it. */
+[data-ce-mount="sidebar-panel"] {
+    flex: 0 0 auto;
+    padding: 0.25rem 0.5rem 0.5rem;
+    margin-bottom: var(--sidebar-footer-height, 0px);
+}
+
+/* Collapsed sidebar: a rail row of its own.
+
+   The rail lays a full-bleed absolutely positioned expand button over itself,
+   and a statically positioned row would paint underneath it, so clicks aimed at
+   the launcher would expand the sidebar instead. ChatGPT's own rail rows are
+   positioned for the same reason. The rail also disables pointer events for its
+   whole subtree and each row opts back in, so this row has to as well. */
+[data-ce-mount="nav-rail"] {
+    position: relative;
+    pointer-events: auto;
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 4px;
+}
+
+/* Last-resort launcher, used only when no navigation anchor is rendered. Stays
+   clear of ChatGPT's own controls and below its dialogs. */
+#chatgpt-exporter-floating-root {
+    position: fixed;
+    left: 12px;
+    /* Clear of the composer's attachment button, which sits in the bottom-left
+       corner once the sidebar drawer is closed on a narrow viewport. */
+    bottom: 88px;
+    z-index: 998;
+}
+
+#chatgpt-exporter-floating-root [data-ce-mount="floating"] .ce-nav-trigger {
+    padding: 0.375rem 0.75rem;
+    border-radius: 9999px;
+    background-color: var(--ce-menu-secondary);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
 .ce-card {
     color: var(--ce-text-primary);
     border-radius: 1rem;
