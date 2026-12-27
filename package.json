@@ -75,6 +75,14 @@
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
+  "//pnpm.overrides": "Security pins for dev-only transitive deps with no fix in the range their parent allows. node-html-parser 6 (via @preact/preset-vite > vite-prerender-plugin; prerender is disabled here) pins css-select ^5, which brings css-what 6 (GHSA-4x64-245j-54h4, fixed 8.1.0) and domutils 3 (fixed 4.1.0). eslint-plugin-perfectionist 3 (via @antfu/eslint-config; no perfectionist rules are enabled) pins minimatch ^9 (fixed 11.0.8). @typescript-eslint/typescript-estree 8.70.1 (pinned in the lockfile via @eslint-react/* and @antfu/eslint-config; no in-range release re-resolved) pins minimatch ^10 (fixed 11.0.8); lint-time only. Drop each entry once its parent allows the patched major.",
+  "pnpm": {
+    "overrides": {
+      "@typescript-eslint/typescript-estree>minimatch": "^11.0.8",
+      "eslint-plugin-perfectionist>minimatch": "^11.0.8",
+      "node-html-parser>css-select": "^7.0.0"
+    }
+  },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": "pnpm exec eslint"
   }
