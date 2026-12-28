@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 212" role="img" aria-labelledby="t">
+<title id="t">ChatGPT Exporter • Userscript   /   Export formats</title>
+<defs><linearGradient id="g"><stop stop-color="#10172b"/><stop offset="1" stop-color="#1b2940"/></linearGradient><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#75e5b8" opacity=".3"/></pattern></defs>
+<rect width="1080" height="212" rx="20" fill="url(#g)"/><path fill="url(#grid)" d="M660 0h400v212H660z"/>
+<g font-family="Arial, sans-serif"><text x="46" y="55" fill="#75e5b8" font-size="17" font-weight="700" letter-spacing="3">USERSCRIPT   /   EXPORT FORMATS</text>
+<text x="43" y="131" fill="#f6f9ff" font-weight="700" font-size="48">ChatGPT Exporter</text>
+<path d="M47 167h84m10 0h12" stroke="#75e5b8" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(800 35)" fill="#152239" stroke="#75e5b8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M9 8h100l36 35v91H9zM109 8v36h36M30 63h58M30 84h42M30 106h32"/><path d="M101 90h88m-28-28 28 28-28 28"/></g></svg>

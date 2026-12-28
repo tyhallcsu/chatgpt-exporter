@@ -1,3 +1,5 @@
+![ChatGPT Exporter — Userscript   /   Export formats](guide.svg)
+
 <h1 align="center">ChatGPT Exporter</h1>
 
 <div align="center">
@@ -18,6 +20,12 @@
 English &nbsp;&nbsp;|&nbsp;&nbsp; [Français](./README_FR.md) &nbsp;&nbsp;|&nbsp;&nbsp; [Indonesia](./README_ID.md) &nbsp;&nbsp;|&nbsp;&nbsp; [한국어](./README_KR.md) &nbsp;&nbsp;|&nbsp;&nbsp; [Türkçe](./README_TR.md)
 
 ![image](https://github.com/pionxzh/chatgpt-exporter/assets/9910706/1c864670-7912-4484-b4be-bdf5dde51557)
+
+## Check which copy you are using
+
+The badges and installation links refer to [pionxzh’s upstream project](https://github.com/pionxzh/chatgpt-exporter). This is [tyhallcsu’s fork](https://github.com/tyhallcsu/chatgpt-exporter). Compare its [built script](dist/chatgpt.user.js) and [source](src) when investigating a difference.
+
+For a reproducible report, record the installed version, install source and export format. Try a short fictional conversation containing a list and a code block. Open the exported file and compare message order, indentation and special characters. Exclude account details and private chat links.
 
 ## Install
 
